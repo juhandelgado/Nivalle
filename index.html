@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubra joias e acessórios especiais na Nivalle.">
+  <title>Nivalle | Joias que revelam sua essência</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- CABEÇALHO: faixa superior, navegação, conta e sacola -->
+  <div class="topbar"><span>✧ Peças escolhidas para acompanhar momentos especiais ✧</span><span>Elegância em cada detalhe</span></div>
+  <header class="cabecalho">
+    <a class="logo" href="#inicio" aria-label="Nivalle - início">Nivalle<span>.</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#produtos">Joias</a>
+    </nav>
+    <div class="acoes-cabecalho">
+    <button class="botao-conta" id="abrirConta" type="button"><span class="conta-icone">♙</span><span>Minha conta</span></button>
+    <button class="sacola" id="abrirSacola" type="button" aria-label="Ver sacola">
+      <span class="sacola-icone">♡</span><span>Sacola</span><span id="quantidade">0</span>
+    </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- APRESENTAÇÃO PRINCIPAL DA LOJA -->
+    <section class="banner" id="inicio">
+      <div class="banner-texto">
+        <p class="eyebrow"><span></span> JOIAS PARA MOMENTOS INESQUECÍVEIS</p>
+        <h1>Seu brilho,<br><em>sua história.</em></h1>
+        <p class="banner-descricao">Descubra acessórios delicados que traduzem sua personalidade. Um toque de elegância para todos os dias e para as ocasiões que merecem ser lembradas.</p>
+        <a href="#produtos" class="botao-principal">Explore a coleção <span>↗</span></a>
+        <div class="banner-nota"><span>✧</span> Pequenos detalhes. Grandes significados.</div>
+      </div>
+      <div class="banner-imagem">
+        <img src="img/Banner.png" alt="Seleção de joias da coleção Nivalle">
+        <div class="selo-banner"><span>beleza em</span><strong>cada detalhe</strong><span>desde sempre</span></div>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO POR CATEGORIAS -->
+    <section class="categorias secao" id="categorias">
+      <div class="titulo-secao">
+        <p class="eyebrow">DESCUBRA A NIVALLE</p>
+        <h2>Navegue por <em>categoria</em></h2>
+        <p>Encontre a peça que combina com você.</p>
+      </div>
+      <div class="carrossel-categorias">
+        <button class="seta-categoria" id="categoriaAnterior" aria-label="Categorias anteriores" type="button">‹</button>
+        <div class="lista-categorias" id="listaCategorias">
+          <button class="categoria-card ativo" data-categoria="Todos" type="button"><span class="categoria-imagem"><img src="img/Anel.jpg" alt=""></span><span>Todas as peças</span></button>
+          <button class="categoria-card" data-categoria="Anéis" type="button"><span class="categoria-imagem"><img src="img/Anel2.jpg" alt=""></span><span>Anéis</span></button>
+          <button class="categoria-card" data-categoria="Brincos" type="button"><span class="categoria-imagem"><img src="img/Brinco.jpg" alt=""></span><span>Brincos</span></button>
+          <button class="categoria-card" data-categoria="Colares" type="button"><span class="categoria-imagem"><img src="img/Colar.jpg" alt=""></span><span>Colares</span></button>
+          <button class="categoria-card" data-categoria="Pulseiras" type="button"><span class="categoria-imagem"><img src="img/Pulseira.jpg" alt=""></span><span>Pulseiras</span></button>
+          <button class="categoria-card" data-categoria="Todos" type="button"><span class="categoria-imagem categoria-placeholder">✧</span><span>Destaques</span></button>
+        </div>
+        <button class="seta-categoria" id="categoriaProxima" aria-label="Próximas categorias" type="button">›</button>
+      </div>
+    </section>
+
+    <!-- FILTROS DE PREÇO -->
+    <section class="faixa-precos">
+      <div class="titulo-secao">
+        <p class="eyebrow">ENCONTRE SUA PRÓXIMA JOIA</p>
+        <h2>Escolha por <em>preço</em></h2>
+      </div>
+      <div class="filtros-preco">
+        <button type="button" data-preco="1000">Até R$ 1.000</button>
+        <button type="button" data-preco="2000">Até R$ 2.000</button>
+        <button type="button" data-preco="3000">Até R$ 3.000</button>
+        <button type="button" data-preco="2001">Acima de R$ 2.000</button>
+        <button type="button" data-preco="todos" class="filtro-todos ativo">Ver todos</button>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE JOIAS: os cards são criados pelo JavaScript -->
+    <section class="produtos secao" id="produtos">
+      <div class="cabecalho-produtos">
+        <div class="titulo-secao alinhado-esquerda">
+          <p class="eyebrow">ESCOLHAS ESPECIAIS</p>
+          <h2>Peças que <em>encantam</em><span>.</span></h2>
+          <p>Selecione um produto para ver fotos, detalhes e sugestões.</p>
+        </div>
+        <label class="campo-pesquisa"><span aria-hidden="true">⌕</span><input type="search" id="pesquisa" placeholder="Buscar uma joia..." aria-label="Pesquisar joias"></label>
+      </div>
+      <div class="lista-produtos" id="listaProdutos"></div>
+    </section>
+
+    <section class="frase-final"><span>✧</span><p>Uma joia guarda mais do que beleza: guarda lembranças.</p><span>✧</span></section>
+  </main>
+
+  <!-- Detalhes do produto, galeria de fotos, zoom e recomendações -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="nomeDetalhe">
+    <div class="modal-conteudo">
+      <button class="fechar" id="fecharModal" type="button" aria-label="Fechar detalhes">×</button>
+      <div class="galeria">
+        <div class="miniaturas" id="miniaturas" aria-label="Fotos disponíveis do produto"></div>
+        <div class="detalhe-foto" id="areaZoom">
+          <img id="imagemDetalhe" src="" alt="Foto do produto">
+          <button class="botao-zoom" id="botaoZoom" type="button" aria-label="Ativar zoom" title="Ampliar imagem">⌕ <span>Zoom</span></button>
+          <span class="zoom-instrucao" id="zoomInstrucao">Passe o cursor sobre a imagem para ampliar</span>
+        </div>
+      </div>
+      <div class="detalhe-info">
+        <p class="eyebrow">COLEÇÃO NIVALLE</p>
+        <p class="detalhe-categoria" id="categoriaDetalhe"></p>
+        <h2 id="nomeDetalhe"></h2>
+        <div class="avaliacao" aria-label="Produto selecionado">✧ <span>Um detalhe para chamar de seu</span></div>
+        <p id="descricaoDetalhe"></p>
+        <h3 id="precoDetalhe"></h3>
+        <p class="info-entrega">♡ Um presente especial para você ou para alguém querido.</p>
+        <button class="botao-principal botao-sacola" id="adicionarDetalhe" type="button">Adicionar à sacola <span>♡</span></button>
+        <p class="dica-teclado">Use as miniaturas ou as setas do teclado para trocar as fotos.</p>
+      </div>
+      <section class="relacionados">
+        <div class="relacionados-titulo"><p class="eyebrow">VOCÊ TAMBÉM PODE GOSTAR</p><h3>Complete seu look</h3></div>
+        <div class="lista-relacionados" id="listaRelacionados"></div>
+      </section>
+      <section class="avaliacoes-produto" id="secaoAvaliacoes">
+        <div class="relacionados-titulo"><p class="eyebrow">OPINIÕES DE CLIENTES</p><h3>Avaliações desta peça</h3></div>
+        <div class="resumo-avaliacoes" id="resumoAvaliacoes">Ainda não há avaliações para esta peça.</div>
+        <div class="lista-avaliacoes" id="listaAvaliacoes"></div>
+        <form id="formAvaliacao" class="form-avaliacao">
+          <h4>Conte como foi sua experiência</h4>
+          <div class="checkout-grid">
+            <label class="campo-checkout">Seu nome *<input name="nomeAvaliacao" required minlength="2" maxlength="60" placeholder="Como podemos chamar você?"></label>
+            <label class="campo-checkout">Nota *<select name="notaAvaliacao" required><option value="">Selecione</option><option value="5">★★★★★ — Excelente</option><option value="4">★★★★ — Muito bom</option><option value="3">★★★ — Bom</option><option value="2">★★ — Regular</option><option value="1">★ — Ruim</option></select></label>
+            <label class="campo-checkout campo-largo">Comentário *<textarea name="comentarioAvaliacao" required minlength="5" maxlength="500" rows="3" placeholder="Escreva sua opinião sobre a peça"></textarea></label>
+          </div>
+          <button class="botao-principal" type="submit">Publicar avaliação <span>✧</span></button>
+          <p class="aviso-avaliacao">Entre na sua conta para salvar a avaliação no Supabase.</p>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <!-- SACOLA LATERAL E RESUMO DO PEDIDO -->
+  <aside class="painel-sacola" id="painelSacola" aria-label="Sacola de compras">
+    <div class="painel-sacola-cabecalho"><h2>Sua sacola</h2><button id="fecharSacola" type="button" aria-label="Fechar sacola">×</button></div>
+    <div id="itensSacola" class="itens-sacola"><p class="sacola-vazia">Sua sacola está esperando por uma joia especial.</p></div>
+    <div class="total-sacola"><span>Subtotal</span><strong id="subtotalSacola">R$ 0,00</strong></div>
+    <p class="nota-sacola">Confira seus itens e preencha os dados para concluir seu pedido.</p>
+    <button class="botao-principal finalizar-compra" id="iniciarCheckout" type="button">Finalizar compra <span>→</span></button>
+  </aside>
+  <div class="fundo-sacola" id="fundoSacola"></div>
+  <div class="mensagem-sacola" id="mensagemSacola" role="status">Peça adicionada à sua sacola!</div>
+
+
+  <!-- Checkout demonstrativo: o pedido e seus itens são registrados no Supabase; pagamentos não são processados. -->
+  <div class="checkout-overlay" id="checkoutOverlay" role="dialog" aria-modal="true" aria-labelledby="tituloCheckout">
+    <section class="checkout-modal">
+      <button class="fechar" id="fecharCheckout" type="button" aria-label="Fechar finalização">×</button>
+      <div class="checkout-cabecalho"><p class="eyebrow">QUASE SEU</p><h2 id="tituloCheckout">Finalizar <em>compra</em></h2><p>Preencha seus dados para revisar o pedido.</p></div>
+      <form id="formCheckout">
+        <h3>Seus dados</h3>
+        <div class="checkout-grid">
+          <label class="campo-checkout campo-largo">Nome completo *<input name="nome" autocomplete="name" required minlength="3" placeholder="Seu nome e sobrenome"></label>
+          <label class="campo-checkout">E-mail *<input name="email" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
+          <label class="campo-checkout">Celular *<input name="telefone" type="tel" autocomplete="tel" required minlength="10" placeholder="(11) 99999-9999"></label>
+        </div>
+        <h3>Como deseja receber?</h3>
+        <div class="opcoes-entrega">
+          <label class="opcao-entrega"><input type="radio" name="tipoEntrega" value="residencia" checked><span><strong>♡ Entregar na minha residência</strong><small>Informe o endereço para entrega.</small></span></label>
+          <label class="opcao-entrega"><input type="radio" name="tipoEntrega" value="retirada"><span><strong>⌂ Retirar na loja</strong><small>Retirada no Shopping Iguatemi Campinas.</small></span></label>
+        </div>
+        <div id="enderecoEntrega">
+        <h3>Endereço de entrega</h3>
+        <div class="checkout-grid">
+          <label class="campo-checkout">CEP *<span class="campo-cep"><input name="cep" autocomplete="postal-code" required inputmode="numeric" minlength="8" maxlength="9" placeholder="00000-000"><button type="button" class="buscar-cep" data-form-cep="formCheckout">Buscar</button></span><small class="status-cep" aria-live="polite"></small></label>
+          <label class="campo-checkout campo-largo">Rua / Avenida *<input name="rua" autocomplete="address-line1" required placeholder="Nome da rua"></label>
+          <label class="campo-checkout">Número *<input name="numero" required placeholder="Nº"></label>
+          <label class="campo-checkout">Complemento<input name="complemento" autocomplete="address-line2" placeholder="Apartamento, bloco... (opcional)"></label>
+          <label class="campo-checkout">Bairro *<input name="bairro" required placeholder="Seu bairro"></label>
+          <label class="campo-checkout">Cidade *<input name="cidade" autocomplete="address-level2" required placeholder="Sua cidade"></label>
+          <label class="campo-checkout">Estado (UF) *<input name="estado" autocomplete="address-level1" required minlength="2" maxlength="2" placeholder="SP"></label>
+        </div>
+        </div>
+        <div class="endereco-retirada" id="enderecoRetirada" hidden>
+          <strong>Retirada na Nivalle — Shopping Iguatemi Campinas</strong>
+          <p>Av. Iguatemi, 777, Vila Brandina, Campinas - SP, CEP 13092-902.</p>
+          <small>Endereço do shopping; o ponto/loja da Nivalle é ilustrativo neste projeto escolar.</small>
+        </div>
+        <h3>Forma de pagamento</h3>
+        <div class="opcoes-pagamento">
+          <label><input type="radio" name="pagamento" value="Pix" required> <span><strong>Pix</strong><small>Pagamento demonstrativo</small></span></label>
+          <label><input type="radio" name="pagamento" value="Cartão de crédito"> <span><strong>Cartão de crédito</strong><small>Não serão solicitados dados do cartão neste protótipo</small></span></label>
+          <label><input type="radio" name="pagamento" value="Boleto"> <span><strong>Boleto</strong><small>Opção ilustrativa</small></span></label>
+        </div>
+        <div class="checkout-resumo"><span>Itens do pedido</span><strong id="resumoQuantidade">0 itens</strong><span>Subtotal</span><strong id="resumoSubtotal">R$ 0,00</strong><small>Frete e pagamento real não estão configurados nesta versão.</small></div>
+        <p class="checkout-aviso">Projeto demonstrativo: o pedido e os itens serão registrados no banco. O pagamento não é processado e não informe dados reais de cartão.</p>
+        <button class="botao-principal confirmar-pedido" type="submit">Confirmar pedido <span>✓</span></button>
+      </form>
+    </section>
+  </div>
+  <div class="confirmacao-pedido" id="confirmacaoPedido" role="status" aria-live="polite"><div class="confirmacao-cartao"><span class="confirmacao-icone">✓</span><h2>Pedido preparado!</h2><p id="textoConfirmacao"></p><button class="botao-principal" id="fecharConfirmacao" type="button">Voltar à loja</button></div></div>
+
+
+  <!-- CONTA DO CLIENTE: cadastro e login via Supabase Auth -->
+  <div class="conta-overlay" id="contaOverlay" role="dialog" aria-modal="true" aria-labelledby="tituloConta">
+    <section class="conta-modal">
+      <button class="fechar" id="fecharConta" type="button" aria-label="Fechar cadastro">×</button>
+      <div class="checkout-cabecalho"><p class="eyebrow">SUA EXPERIÊNCIA NIVALLE</p><h2 id="tituloConta">Criar minha conta</h2><p id="textoConta">Cadastre seus dados para agilizar suas próximas compras.</p></div>
+      <form id="formCadastro">
+        <h3>Dados pessoais</h3>
+        <div class="checkout-grid">
+          <label class="campo-checkout campo-largo">Nome completo *<input name="nome" autocomplete="name" required minlength="3" placeholder="Seu nome e sobrenome"></label>
+          <label class="campo-checkout">E-mail *<input name="email" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
+          <label class="campo-checkout">Celular *<input name="telefone" type="tel" autocomplete="tel" required minlength="10" placeholder="(11) 99999-9999"></label>
+        </div>
+        <h3>Endereço (opcional)</h3>
+        <div class="checkout-grid">
+          <label class="campo-checkout">CEP<span class="campo-cep"><input name="cep" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="00000-000"><button type="button" class="buscar-cep" data-form-cep="formCadastro">Buscar</button></span><small class="status-cep" aria-live="polite"></small></label>
+          <label class="campo-checkout campo-largo">Rua / Avenida<input name="rua" autocomplete="address-line1" placeholder="Nome da rua"></label>
+          <label class="campo-checkout">Número<input name="numero" placeholder="Nº"></label>
+          <label class="campo-checkout">Complemento<input name="complemento" placeholder="Opcional"></label>
+          <label class="campo-checkout">Bairro<input name="bairro" placeholder="Seu bairro"></label>
+          <label class="campo-checkout">Cidade<input name="cidade" autocomplete="address-level2" placeholder="Sua cidade"></label>
+          <label class="campo-checkout">Estado (UF)<input name="estado" maxlength="2" placeholder="SP"></label>
+        </div>
+        <div id="areaSenhaCadastro">
+          <h3>Crie sua senha</h3>
+          <div class="checkout-grid">
+            <label class="campo-checkout">Senha *<input id="senhaCadastro" name="senha" type="password" minlength="8" autocomplete="new-password" placeholder="Mínimo de 8 caracteres"></label>
+            <label class="campo-checkout">Confirme a senha *<input id="confirmarSenhaCadastro" name="confirmarSenha" type="password" minlength="8" autocomplete="new-password" placeholder="Digite novamente"></label>
+          </div>
+        </div>
+        <p class="cadastro-aviso" id="avisoCadastro">Sua conta será criada com autenticação do Supabase. Nunca armazenamos sua senha no código do site.</p>
+        <p class="erro-cadastro" id="erroCadastro" role="alert"></p>
+        <button class="botao-principal confirmar-pedido" id="botaoSalvarConta" type="submit">Criar cadastro <span>✓</span></button>
+        <button class="alternar-auth" id="reenviarConfirmacao" type="button" hidden>Reenviar e-mail de confirmação</button>
+        <button class="alternar-auth" id="alternarAuth" type="button">Já tem uma conta? Entrar</button>
+        <button class="alternar-auth" id="sairConta" type="button" hidden>Sair da conta</button>
+      </form>
+    </section>
+  </div>
+  <div class="mensagem-sacola" id="mensagemConta" role="status">Cadastro salvo neste navegador!</div>
+
+  <footer><a class="logo logo-rodape" href="#inicio">Nivalle<span>.</span></a><p>Beleza, delicadeza e estilo em cada detalhe.</p><small>© 2026 Nivalle. Todos os direitos reservados.</small></footer>
+
+  <!-- CHATBOT: assistente local baseado em regras e palavras-chave -->
+  <!-- Assistente virtual gratuito, sem API -->
+  <div class="chatbot-widget" id="chatbotWidget">
+    <button class="chatbot-toggle" id="chatbotToggle" type="button" aria-label="Abrir assistente virtual" aria-expanded="false"><span class="chatbot-toggle-icone">✧</span><span>Fale com a Nivalle</span></button>
+    <section class="chatbot-painel" id="chatbotPainel" aria-label="Assistente virtual Nivalle" hidden>
+      <header class="chatbot-cabecalho"><div class="chatbot-avatar">N.</div><div class="chatbot-identificacao"><strong>Assistente Nivalle</strong><span><i></i> Atendimento virtual</span></div><button class="chatbot-fechar" id="chatbotFechar" type="button" aria-label="Fechar chat">×</button></header>
+      <div class="chatbot-mensagens" id="chatbotMensagens" role="log" aria-live="polite"><div class="chatbot-mensagem bot"><div class="chatbot-balao">Olá! Seja bem-vinda à Nivalle. ♡ Posso ajudar você a encontrar uma peça, consultar preços e conhecer nosso catálogo. O que gostaria de saber?</div></div></div>
+      <div class="chatbot-sugestoes" id="chatbotSugestoes"><button type="button" data-pergunta="Quais são os anéis mais baratos?">Anéis mais baratos</button><button type="button" data-pergunta="Quais são as formas de pagamento?">Pagamento</button><button type="button" data-pergunta="Quais são as pulseiras mais baratas?">Pulseiras mais baratas</button></div>
+      <form class="chatbot-formulario" id="chatbotFormulario"><label class="sr-only" for="chatbotEntrada">Digite sua dúvida</label><input id="chatbotEntrada" type="text" maxlength="400" autocomplete="off" placeholder="Digite sua dúvida..." required><button type="submit" aria-label="Enviar mensagem">➤</button></form>
+      <p class="chatbot-aviso">Assistente automática • Respostas baseadas nas informações cadastradas</p>
+    </section>
+  </div>
+
+  <!-- SDK oficial do Supabase e conexão do projeto (carregados antes do código da loja) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+
+  <!-- JavaScript principal da loja e assistente virtual -->
+  <script src="js/script.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
